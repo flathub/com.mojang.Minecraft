@@ -29,4 +29,22 @@ if [ ! -f $XDG_DATA_HOME/../.minecraft/.nonxdg-migrated ]; then
     touch $XDG_DATA_HOME/../.minecraft/.nonxdg-migrated
 fi
 
+# Remove stale Chromium singleton locks left behind after crashes or hard reboots.
+if ! pgrep -x minecraft-launcher >/dev/null 2>&1; then
+    rm -f "$XDG_DATA_HOME/../.minecraft/webcache2/SingletonLock" \
+          "$XDG_DATA_HOME/../.minecraft/webcache2/SingletonSocket" \
+          "$XDG_DATA_HOME/../.minecraft/webcache2/SingletonCookie"
+fi
+
+# Refresh frozen legacy 1.0.1221 launcher cache so upgraded installations migrate
+# to the current bootstrapper channel.
+LAUNCHER_DIR="$XDG_DATA_HOME/../.minecraft/launcher"
+if [ -f "$LAUNCHER_DIR/bootstrap.version" ] && [ "$(tr -d '\r\n' < "$LAUNCHER_DIR/bootstrap.version")" = "1.0.1221" ]; then
+  if ! pgrep -x minecraft-launcher >/dev/null 2>&1; then
+    echo "Removing legacy 1.0.1221 launcher cache in $LAUNCHER_DIR..."
+    rm -rf "$LAUNCHER_DIR"
+  fi
+fi
+
+
 exec /app/extra/minecraft-launcher/minecraft-launcher --disable-gpu "$@" --workDir "$XDG_DATA_HOME/../.minecraft"
