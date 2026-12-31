@@ -48,6 +48,9 @@ modules:
         url: https://launcher.mojang.com/download/Minecraft.tar.gz
         sha256: 695269281547bbbcf47fe74633027a0e4ddc13a61060c686a7217e85d314e45e
         size: 1102510
+        x-checker-data:
+          type: rotating-url
+          url: https://launcher.mojang.com/download/Minecraft.tar.gz
       - type: script
         dest-filename: apply_extra
         commands:
