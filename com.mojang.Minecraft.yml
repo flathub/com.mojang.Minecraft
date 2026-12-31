@@ -65,11 +65,11 @@ modules:
       - type: file
         path: com.mojang.Minecraft.svg
       - type: file
-        path: com.mojang.Minecraft.appdata.xml
+        path: com.mojang.Minecraft.metainfo.xml
     build-commands:
       - install -Dm755 apply_extra /app/bin/apply_extra
       - install -Dp -m 755 minecraft /app/bin/minecraft
       - install -Dp -m 644 com.mojang.Minecraft.desktop /app/share/applications/com.mojang.Minecraft.desktop
       - install -Dp -m 644 com.mojang.Minecraft.png /app/share/icons/hicolor/128x128/apps/com.mojang.Minecraft.png
       - install -Dp -m 644 com.mojang.Minecraft.svg /app/share/icons/hicolor/scalable/apps/com.mojang.Minecraft.svg
-      - install -Dp -m 644 com.mojang.Minecraft.appdata.xml /app/share/appdata/com.mojang.Minecraft.appdata.xml
+      - install -Dp -m 644 com.mojang.Minecraft.metainfo.xml /app/share/metainfo/com.mojang.Minecraft.metainfo.xml
